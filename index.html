@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="pt-pt">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Nexus Network | Gestão de Redes Virtuais</title>
+    <style>
+        :root {
+            --bg-color: #050b14;
+            --sidebar-bg: #0a1120;
+            --card-bg: #0f172a;
+            --neon-blue: #00f2ff;
+            --neon-green: #00ff41;
+            --text-color: #e2e8f0;
+            --border-color: #1e293b;
+            --sidebar-width: 260px;
+        }
+
+        * { box-sizing: border-box; scroll-behavior: smooth; }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-color);
+            font-family: 'Segoe UI', system-ui, sans-serif;
+            margin: 0;
+            display: flex;
+        }
+
+        /* --- MENU LATERAL --- */
+        nav.sidebar {
+            width: var(--sidebar-width);
+            height: 100vh;
+            background: var(--sidebar-bg);
+            border-right: 1px solid var(--border-color);
+            position: fixed;
+            padding: 25px;
+            display: flex;
+            flex-direction: column;
+            z-index: 1000;
+        }
+
+        .sidebar-header {
+            color: var(--neon-blue);
+            font-weight: bold;
+            letter-spacing: 2px;
+            text-transform: uppercase;
+            padding-bottom: 20px;
+            margin-bottom: 20px;
+            border-bottom: 1px solid var(--border-color);
+            font-size: 0.9rem;
+            text-shadow: 0 0 5px rgba(0, 242, 255, 0.5);
+        }
+
+        .sidebar a {
+            color: #94a3b8;
+            text-decoration: none;
+            padding: 12px 15px;
+            margin: 5px 0;
+            border-radius: 6px;
+            transition: all 0.3s ease;
+            font-size: 0.85rem;
+            border-left: 3px solid transparent;
+        }
+
+        .sidebar a:hover {
+            background: rgba(0, 242, 255, 0.1);
+            color: var(--neon-blue);
+            border-left: 3px solid var(--neon-blue);
+            box-shadow: inset 0 0 10px rgba(0, 242, 255, 0.05);
+        }
+
+        /* --- CONTEÚDO --- */
+        main {
+            margin-left: var(--sidebar-width);
+            flex: 1;
+            padding-bottom: 80px; /* Espaço para o rodapé */
+            min-height: 100vh;
+            position: relative;
+        }
+
+        header {
+            background: linear-gradient(180deg, #0f172a 0%, transparent 100%);
+            border-bottom: 1px solid var(--border-color);
+            padding: 50px 20px;
+            text-align: center;
+        }
+
+        h1 {
+            margin: 0;
+            font-size: 2.5rem;
+            letter-spacing: 4px;
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            text-shadow: 0 0 15px rgba(0, 242, 255, 0.4);
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 40px auto;
+            padding: 0 30px;
+        }
+
+        section {
+            background: var(--card-bg);
+            border: 1px solid var(--border-color);
+            border-left: 4px solid var(--neon-blue);
+            border-radius: 8px;
+            padding: 35px;
+            margin-bottom: 50px;
+            scroll-margin-top: 30px;
+            box-shadow: 0 4px 20px rgba(0, 0, 0, 0.3);
+        }
+
+        h2 {
+            color: var(--neon-blue);
+            text-transform: uppercase;
+            font-size: 1.2rem;
+            border-bottom: 1px solid var(--border-color);
+            padding-bottom: 12px;
+            margin-top: 0;
+        }
+
+        /* TABELA TÉCNICA */
+        .table-wrapper { overflow-x: auto; margin-top: 20px; }
+        table {
+            width: 100%;
+            border-collapse: collapse;
+            background: #020617;
+        }
+
+        th { background: rgba(0, 242, 255, 0.1); color: var(--neon-blue); padding: 15px; text-align: left; font-size: 0.75rem; text-transform: uppercase; }
+        td { padding: 12px 15px; border-bottom: 1px solid var(--border-color); font-size: 0.85rem; transition: 0.3s; }
+        td:hover { background: rgba(0, 242, 255, 0.05); color: var(--neon-blue); }
+
+        .terminal {
+            background: #000;
+            color: var(--neon-green);
+            font-family: 'Courier New', monospace;
+            padding: 20px;
+            border-radius: 6px;
+            font-size: 0.85rem;
+            line-height: 1.6;
+            margin-top: 15px;
+            border: 1px solid #1e293b;
+            box-shadow: inset 0 0 15px rgba(0, 255, 65, 0.05);
+        }
+
+        .terminal-header { color: #64748b; font-size: 0.7rem; border-bottom: 1px solid #1e293b; margin-bottom: 10px; padding-bottom: 5px; }
+
+        footer {
+            background: var(--sidebar-bg);
+            text-align: center;
+            padding: 15px;
+            color: #94a3b8;
+            font-size: 0.75rem;
+            border-top: 1px solid var(--border-color);
+            width: calc(100% - var(--sidebar-width));
+            position: fixed;
+            bottom: 0;
+        }
+
+        .badge { background: var(--neon-blue); color: var(--bg-color); padding: 2px 6px; border-radius: 3px; font-weight: bold; margin-right: 8px; font-size: 0.7rem; }
+    </style>
+</head>
+<body>
+
+    <nav class="sidebar">
+        <div class="sidebar-header">Nexus System</div>
+        <a href="#enquadramento">00 // Enquadramento</a>
+        <a href="#topologia">01 // Topologia Lógica</a>
+        <a href="#video">02 // Vídeo</a>
+        <a href="#enderecamento">03 // Endereçamento</a>
+        <a href="#diagnostico">04 // Diagnóstico de Rede</a>
+        <a href="#Quiz">05 // Quiz Interativo</a>
+    </nav>
+
+    <main>
+        <header>
+            <h1>Nexus Network Node</h1>
+            <p style="color: #64748b; letter-spacing: 2px; font-size: 0.9rem;">UFCD 0831 - Topologias de Redes</p>
+        </header>
+
+        <div class="container">
+            
+            <section id="enquadramento">
+                <h2>00 // Enquadramento do Projeto</h2>
+                <p><span class="badge">Curso</span> Técnico/a de Informática, Instalação e Gestão de Rede</p>
+                <p><span class="badge">Formador</span>Nuno Ramos</p>
+                <p>Este nó de rede implementa uma infraestrutura baseada em tecnologias Ethernet com segmentação de sub-redes IPv4/IPv6.</p>
+                <p>O foco reside na estabilidade de serviços como DHCP, DNS e Web em ambiente virtualizado e simulado.</p>
+            </section>
+
+            <section id="topologia">
+                <h2>01 // Topologia Lógica</h2>
+                <div style="background: #020617; border: 1px dashed var(--neon-blue); padding: 20px; text-align: center; border-radius: 6px;">
+                    <!-- Referência à imagem image_0c62bc.png aplicada como fonte -->
+                    <video src="Recording 2026-04-30 095257.mp4" alt="Diagrama de Rede Cisco Packet Tracer" style="max-width: 100%; height: auto; border-radius: 4px;">
+                </div>
+                <p style="font-size: 0.8rem; color: #64748b; margin-top: 10px; text-align: center;">Representação de rede segmentada com Router 2911 e Switch 2960.</p>
+            </section>
+
+            <section id="video">
+                <h2>02 // Demonstração de Rede</h2>
+                <div style="text-align: center; background: #020617; padding: 15px; border-radius: 8px; border: 1px solid var(--neon-blue);">
+                <video width="100%" controls style="border-radius: 4px; box-shadow: 0 0 15px rgba(0, 242, 255, 0.2);">
+                    <source src="Recording 2026-04-30 095257.mp4" type="video/mp4">
+                    O teu navegador não suporta vídeos HTML5.
+                 </video>
+                </div>
+            </section>
+
+            <section id="enderecamento">
+                <h2>03 // Configuração de Endereçamento (Dual Stack)</h2>
+                <div class="table-wrapper">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>Máquina</th>
+                                <th>IPv4 / Máscara</th>
+                                <th>IPv6 (Global Config)</th>
+                                <th>Gateway Default</th>
+                            </tr>
+                        </thead>
+                        <tbody>
+                            <tr><td>Servidor DHCP</td><td>172.28.50.10 /25</td><td>2001:acad:abcd:1111::a /64</td><td>172.28.50.126</td></tr>
+                            <tr><td>Servidor DNS</td><td>172.28.50.11 /25</td><td>2001:acad:abcd:1111::b /64</td><td>172.28.50.126</td></tr>
+                            <tr><td>Servidor Web</td><td>172.28.50.12 /25</td><td>2001:acad:abcd:1111::c /64</td><td>172.28.50.126</td></tr>
+                            <tr><td>PC ADM</td><td>DHCP</td><td>DHCPv6</td><td>172.28.50.126</td></tr>
+                            <tr><td>PC Cliente 1</td><td>DHCP</td><td>DHCPv6</td><td>172.28.50.126</td></tr>
+                            <tr><td>PC Cliente 2</td><td>172.28.1.1 /25</td><td>2001:acad:abcd:2222::aaaa /64</td><td>172.28.1.126</td></tr>
+                        </tbody>
+                    </table>
+                </div>
+            </section>
+
+<section id="diagnostico">
+
+                <h2>04 // Diagnóstico de Conetividade</h2>
+
+               
+
+                <p style="color: var(--neon-blue);">Cisco Packet Tracer</p>
+
+                <div class="terminal">
+
+                    <div class="terminal-header">SYS/DIAGNOSTIC > PACKET_TRACER_CMD</div>
+
+                    <div>> a-root@nexus:~$ ping 172.28.50.10</div>
+
+                    <div>PING 172.28.50.10: 32 bytes of data</div>
+
+                    <div>Reply from 172.28.50.10: bytes=32 ttl=127 time&lt;1ms</div>
+
+                    <div>Reply from 172.28.50.10: bytes=32 ttl=127 time&lt;1ms</div>
+
+                    <div>Reply from 172.28.50.10: bytes=32 ttl=127 time&lt;1ms</div>
+
+                    <div style="margin-top: 8px;">--- 172.28.50.10 estatísticas: 3 enviados, 3 recebidos (0% perda) ---</div>
+
+                </div>
+
+
+
+                <br>
+
+                <p style="color: var(--neon-blue);">Máquinas Virtuais</p>
+
+                <div class="terminal">
+
+                    <div class="terminal-header">SYS/DIAGNOSTIC > VM_LINUX_TERMINAL</div>
+
+                    <div>> a-root@nexus:~$ ping 172.28.50.10</div>
+
+                    <div>PING 172.28.50.10 (172.28.50.10) 56(32) bytes of data</div>
+
+                    <div>32 bytes from 172.28.50.10: icmp_seq=1 ttl=31 time=0.780 ms</div>
+
+                    <div>32 bytes from 172.28.50.10: icmp_seq=2 ttl=31 time=0.980 ms</div>
+
+                    <div>32 bytes from 172.28.50.10: icmp_seq=3 ttl=31 time=0.680 ms</div>
+
+                    <div style="margin-top: 8px;">--- 172.28.50.10 estatísticas: 3 enviados, 3 recebidos (0% perda) ---</div>
+
+             
+
+                </div>
+
+            </section>
+
+            <section id="Quiz">
+                <h2>05 // Quiz</h2>
+                <div style="box-shadow: 0 0 20px rgba(0, 242, 255, 0.1); border-radius: 8px; overflow: hidden;">
+                    <iframe style="width:100%; border:0;" src="https://wordwall.net/pt/embed/de791848c6b441629e81d255a99fa5f5?themeId=1&templateId=5&fontStackId=0" width="100%" height="500" allowfullscreen></iframe>
+                </div>
+            </section>
+        </div>
+
+        <footer>
+            Formandos: Gabriel Silveira | David Caiadas | Ricardo Silva | Guilherme Guimarães | Rúben Piedade
+        </footer>
+    </main>
+</body>
+</html> 
